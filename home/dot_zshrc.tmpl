@@ -80,7 +80,7 @@ ZSH_THEME=""
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(git fzf-tab zsh-autosuggestions zsh-syntax-highlighting)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -179,10 +179,55 @@ bindkey $'\e\e[D' backward-word
 bindkey $'\e\e[C' forward-word
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+# "nvm use" costs ~0.15 s per shell, so nvm loads with --no-use and the newest
+# node matching the default alias goes on PATH through a glob instead.
+if [[ -s "$NVM_DIR/nvm.sh" ]]
+then
+    \. "$NVM_DIR/nvm.sh" --no-use
+    nvm_bins=("$NVM_DIR"/versions/node/v$(<"$NVM_DIR/alias/default" 2>/dev/null)*/bin(Nn))
+    if (( ${#nvm_bins} > 0 ))
+    then
+        export PATH="${nvm_bins[-1]}:$PATH"
+    else
+        nvm use default --silent >/dev/null 2>&1
+    fi
+    unset nvm_bins
+fi
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 export PATH="$HOME/.local/bin:$PATH"
 eval "$(starship init zsh)"
+
+# --- Modern CLI tools (installed by run_onchange_after_20-tools) ---
+if command -v zoxide >/dev/null 2>&1
+then
+    eval "$(zoxide init zsh)"
+fi
+if command -v eza >/dev/null 2>&1
+then
+    alias ls='eza --icons=auto --group-directories-first'
+    alias ll='eza -lh --icons=auto --git --group-directories-first'
+    alias la='eza -lha --icons=auto --git --group-directories-first'
+    alias lt='eza --tree --level=2 --icons=auto'
+fi
+if command -v bat >/dev/null 2>&1
+then
+    alias cat='bat --paging=never --style=plain'
+fi
+
+# fzf: Ctrl+R history search, Ctrl+T file picker, Alt+C cd into a folder
+if [[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ]]
+then
+    source /usr/share/doc/fzf/examples/key-bindings.zsh
+elif fzf --zsh >/dev/null 2>&1
+then
+    source <(fzf --zsh)
+fi
+
+# Greeting only in a fresh top-level kitty window, not in nested or tool shells
+if [[ $TERM == xterm-kitty && $SHLVL -eq 1 && -z $CLAUDECODE ]] && command -v fastfetch >/dev/null 2>&1
+then
+    fastfetch
+fi
 
 
 clear() {

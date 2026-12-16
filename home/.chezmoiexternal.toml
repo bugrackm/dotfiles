@@ -29,3 +29,11 @@
         args = ["--depth", "1", "--branch", "0.8.0", "-c", "advice.detachedHead=false"]
     [".oh-my-zsh/custom/plugins/zsh-syntax-highlighting".pull]
         args = ["--ff-only", "origin", "0.8.0"]
+
+[".oh-my-zsh/custom/plugins/fzf-tab"]
+    type = "git-repo"
+    url = "https://github.com/Aloxaf/fzf-tab.git"
+    [".oh-my-zsh/custom/plugins/fzf-tab".clone]
+        args = ["--depth", "1", "--branch", "v1.3.0", "-c", "advice.detachedHead=false"]
+    [".oh-my-zsh/custom/plugins/fzf-tab".pull]
+        args = ["--ff-only", "origin", "v1.3.0"]
