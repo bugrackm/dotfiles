@@ -12,10 +12,20 @@ include current-theme.conf
 hide_window_decorations yes
 {{- end }}
 
+# Cursor: thin beam that leaves a short trail when it jumps (kitty 0.37+)
+cursor_shape beam
+cursor_blink_interval 0.6 ease-in-out
+cursor_trail 3
+cursor_trail_decay 0.1 0.4
+cursor_trail_start_threshold 2
+
 # Transparent background (Neovim nordfox is transparent too)
 background_opacity 0.85
 dynamic_background_opacity yes
 {{- if eq .profile "mac" }}
+
+# Blur behind the transparent background (macOS only; GNOME has no support)
+background_blur 32
 
 # macOS: treat left Option as Alt (Alt+w, Alt+Backspace, ...)
 macos_option_as_alt left
