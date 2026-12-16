@@ -8,5 +8,5 @@ fd-find
 ripgrep
 clangd
 xclip
-kitty
+# kitty: installed by run_onchange_after_20-tools (apt build is too old)
 build-essential

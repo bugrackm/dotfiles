@@ -138,6 +138,64 @@ else
 fi
 command -v java >/dev/null 2>&1 || warn "jdtls needs Java 21+ on PATH (java not found)"
 
+# --- zoxide: smarter cd (SHA256 from the GitHub release asset digests) ------
+ZOXIDE_VERSION=0.11.0
+case $ARCH in
+    x86_64) zoxide_sha=566b8401ac2bf1bb8e3c7f823fc7061624b86ad330862ba99bcebd478dce19b0 ;;
+    aarch64) zoxide_sha=e45793bd38b9ef8aedfda080180a8e34a34ff09a66b0c01f4c610d7ef0ee1bf5 ;;
+esac
+if has_version zoxide "$ZOXIDE_VERSION"; then
+    say "zoxide $ZOXIDE_VERSION already installed"
+else
+    install_tar zoxide \
+        "https://github.com/ajeetdsouza/zoxide/releases/download/v$ZOXIDE_VERSION/zoxide-$ZOXIDE_VERSION-$ARCH-unknown-linux-musl.tar.gz" \
+        "$zoxide_sha" 0 zoxide
+fi
+
+# --- eza: ls with icons (SHA256 from the GitHub release asset digests) ------
+# eza prints its version on the second line, so it is tracked in .version.
+EZA_VERSION=0.23.5
+case $ARCH in
+    x86_64) eza_asset=eza_x86_64-unknown-linux-musl eza_sha=e06eebab74b73d6b7d51a796a353824b001bea82df077706382e100815d28904 ;;
+    aarch64) eza_asset=eza_aarch64-unknown-linux-gnu eza_sha=40b87ae8628aa2ff0f0d2dc24ab52f689631366385c3da630bae745671fd71ec ;;
+esac
+if [[ $(cat "$OPT/eza/.version" 2>/dev/null) == "$EZA_VERSION" ]]; then
+    say "eza $EZA_VERSION already installed"
+else
+    install_tar eza \
+        "https://github.com/eza-community/eza/releases/download/v$EZA_VERSION/$eza_asset.tar.gz" \
+        "$eza_sha" 0 eza
+    echo "$EZA_VERSION" >"$OPT/eza/.version"
+fi
+
+# --- bat: cat with syntax highlighting (SHA256 from release asset digests) --
+BAT_VERSION=0.27.0
+case $ARCH in
+    x86_64) bat_sha=350b244087c555d316f82c3c2ee45e3273b4dac2530890be892452eb8aa3d22c ;;
+    aarch64) bat_sha=4a071fc6bcf3cd6eca70981b172cf0f0e25ba8caa286daddaf4303576172f9bd ;;
+esac
+if has_version bat "$BAT_VERSION"; then
+    say "bat $BAT_VERSION already installed"
+else
+    install_tar bat \
+        "https://github.com/sharkdp/bat/releases/download/v$BAT_VERSION/bat-v$BAT_VERSION-$ARCH-unknown-linux-musl.tar.gz" \
+        "$bat_sha" 1 bat
+fi
+
+# --- fastfetch: system info banner (SHA256 from release asset digests) ------
+FASTFETCH_VERSION=2.72.0
+case $ARCH in
+    x86_64) ff_arch=amd64 ff_sha=bb18afe171c65e12fed88ee0f5e5b26031412d6b9c21d6d65d6ebee15ef8e083 ;;
+    aarch64) ff_arch=aarch64 ff_sha=18302635aea6e4cd91a6d82cda4da8f740c54daea37699a275dce5ccff952dd4 ;;
+esac
+if has_version fastfetch "$FASTFETCH_VERSION"; then
+    say "fastfetch $FASTFETCH_VERSION already installed"
+else
+    install_tar fastfetch \
+        "https://github.com/fastfetch-cli/fastfetch/releases/download/$FASTFETCH_VERSION/fastfetch-linux-$ff_arch.tar.gz" \
+        "$ff_sha" 1 usr/bin/fastfetch
+fi
+
 {{ if eq .profile "rootless" -}}
 # --- rootless only: CLI tools that zorin gets from apt ----------------------
 
@@ -216,6 +274,37 @@ else
         fc-cache -f "$FONT_DIR"
     fi
     say "installed JetBrainsMono Nerd Font"
+fi
+
+# --- zorin only: kitty (apt's build is too old for cursor_trail) -------------
+# SHA256 from the GitHub release asset digests. The desktop entry in
+# ~/.local/share/applications overrides apt's and points at this build.
+KITTY_VERSION=0.51.1
+case $ARCH in
+    x86_64) kitty_asset=kitty-$KITTY_VERSION-x86_64 kitty_sha=d309be978f017dbdcccae175d281092fefe7c8bc64478fa620581604ab0b53c0 ;;
+    aarch64) kitty_asset=kitty-$KITTY_VERSION-arm64 kitty_sha=9c3e8e38a5068c511e3a94e065cbd2c5af4922d76d2d205d5084018e8572648d ;;
+esac
+if has_version kitty "$KITTY_VERSION"; then
+    say "kitty $KITTY_VERSION already installed"
+else
+    fetch "https://github.com/kovidgoyal/kitty/releases/download/v$KITTY_VERSION/$kitty_asset.txz" \
+        "$kitty_sha" "$TMP/kitty.txz"
+    rm -rf "$OPT/kitty.new"
+    mkdir -p "$OPT/kitty.new"
+    tar -xJf "$TMP/kitty.txz" -C "$OPT/kitty.new"
+    rm -rf "$OPT/kitty"
+    mv "$OPT/kitty.new" "$OPT/kitty"
+    ln -sfn "$OPT/kitty/bin/kitty" "$BIN/kitty"
+    ln -sfn "$OPT/kitty/bin/kitten" "$BIN/kitten"
+    APPS="$HOME/.local/share/applications"
+    mkdir -p "$APPS"
+    for desktop in kitty.desktop kitty-open.desktop; do
+        sed -e "s|^TryExec=kitty|TryExec=$OPT/kitty/bin/kitty|" \
+            -e "s|^Exec=kitty|Exec=$OPT/kitty/bin/kitty|" \
+            -e "s|^Icon=kitty|Icon=$OPT/kitty/share/icons/hicolor/256x256/apps/kitty.png|" \
+            "$OPT/kitty/share/applications/$desktop" >"$APPS/$desktop"
+    done
+    say "installed kitty"
 fi
 {{- end }}
 {{- else -}}
