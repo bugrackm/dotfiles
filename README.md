@@ -9,7 +9,7 @@ The chezmoi source state lives in `home/` (see `.chezmoiroot`).
 | --- | --- | --- |
 | `~/.zshrc` | `home/dot_zshrc.tmpl` | Oh My Zsh + autosuggestions + syntax highlighting, starship prompt |
 | `~/.gitconfig` | `home/dot_gitconfig.tmpl` | name + email (email asked once on `chezmoi init`) |
-| `~/.config/kitty/` | `home/dot_config/kitty/` | JetBrainsMono Nerd Font, Tokyo Night theme (not on `rootless`) |
+| `~/.config/kitty/` | `home/dot_config/kitty/` | JetBrainsMono Nerd Font, Cherry Midnight theme (not on `rootless`) |
 | `~/.config/starship.toml` | `home/dot_config/starship.toml` | prompt config |
 | `~/.config/nvim/` | `home/dot_config/nvim/` | lazy.nvim config, plugins pinned by `lazy-lock.json` |
 | `~/.oh-my-zsh` + plugins | `home/.chezmoiexternal.toml` | shallow git clones; autosuggestions, syntax highlighting and fzf-tab pinned to release tags |
