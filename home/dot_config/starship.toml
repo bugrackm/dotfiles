@@ -1,36 +1,28 @@
 add_newline = false
 
+# Right side: duration of slow commands, then the clock
+right_format = "$cmd_duration$time"
+
 format = """
-[](#7aa2f7)\
-$directory\
-[](bg:#bb9af7 fg:#7aa2f7)\
-$git_branch\
-$git_status\
-[](fg:#bb9af7 bg:#24283b)\
-$nodejs\
-$python\
-$rust\
-[](fg:#24283b)\
-$line_break\
-$character
-"""
+[╭─ ](#6c6c8a)$directory$git_branch$git_status$python$rust
+[╰─](#6c6c8a)$character"""
 
 [directory]
-style = "bg:#7aa2f7 fg:#1a1b26 bold"
-repo_root_style = "bg:#7aa2f7 fg:#1a1b26 bold"
-format = "[ $path ]($style)"
-repo_root_format = "[ $repo_root ]($repo_root_style)"
+style = "bold #73a9ff"
+repo_root_style = "bold #73a9ff"
+format = "[ $path]($style) "
+repo_root_format = "[ $repo_root]($repo_root_style) "
 truncate_to_repo = true
 truncation_length = 1
 
 [git_branch]
 symbol = " "
-style = "bg:#bb9af7 fg:#1a1b26 bold"
-format = "[ $symbol$branch ]($style)"
+style = "#946ff7"
+format = "[─ ](#6c6c8a)[$symbol$branch]($style) "
 
 [git_status]
-style = "bg:#bb9af7 fg:#1a1b26"
-format = "[$all_status$ahead_behind ]($style)"
+style = "#ff69a2"
+format = "[$all_status$ahead_behind]($style) "
 # Nerd Font arrows: the default ⇡/⇣/⇕ are not in JetBrainsMono Nerd Font.
 ahead = "${count}"
 behind = "${count}"
@@ -41,14 +33,25 @@ disabled = true
 
 [python]
 symbol = " "
-style = "bg:#24283b fg:#e0af68"
-format = "[ $symbol$version ]($style)"
+style = "#efff73"
+format = "[$symbol$version]($style) "
 
 [rust]
 symbol = " "
-style = "bg:#24283b fg:#f7768e"
-format = "[ $symbol$version ]($style)"
+style = "#ff69a2"
+format = "[$symbol$version]($style) "
 
 [character]
-success_symbol = "[❯](bold #9ece6a)"
-error_symbol = "[❯](bold #f7768e)"
+success_symbol = "[❯](bold #64de83)"
+error_symbol = "[❯](bold #ff69a2)"
+
+[cmd_duration]
+min_time = 2000
+style = "#73a9ff"
+format = "[ 󱦟 $duration ]($style)"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "#43435a"
+format = "[ $time]($style)"
