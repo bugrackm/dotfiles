@@ -219,12 +219,6 @@ then
     source <(fzf --zsh)
 fi
 
-# Greeting only in a fresh top-level kitty window, not in nested or tool shells
-if [[ $TERM == xterm-kitty && $SHLVL -eq 1 && -z $CLAUDECODE ]] && command -v fastfetch >/dev/null 2>&1
-then
-    fastfetch
-fi
-
 
 clear() {
     printf '\e[H\e[3J'
