@@ -168,20 +168,6 @@ else
     echo "$EZA_VERSION" >"$OPT/eza/.version"
 fi
 
-# --- bat: cat with syntax highlighting (SHA256 from release asset digests) --
-BAT_VERSION=0.27.0
-case $ARCH in
-    x86_64) bat_sha=350b244087c555d316f82c3c2ee45e3273b4dac2530890be892452eb8aa3d22c ;;
-    aarch64) bat_sha=4a071fc6bcf3cd6eca70981b172cf0f0e25ba8caa286daddaf4303576172f9bd ;;
-esac
-if has_version bat "$BAT_VERSION"; then
-    say "bat $BAT_VERSION already installed"
-else
-    install_tar bat \
-        "https://github.com/sharkdp/bat/releases/download/v$BAT_VERSION/bat-v$BAT_VERSION-$ARCH-unknown-linux-musl.tar.gz" \
-        "$bat_sha" 1 bat
-fi
-
 # --- fastfetch: system info banner (SHA256 from release asset digests) ------
 FASTFETCH_VERSION=2.72.0
 case $ARCH in

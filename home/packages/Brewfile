@@ -11,7 +11,6 @@ brew "tree-sitter-cli"
 brew "jdtls"
 brew "zoxide"
 brew "eza"
-brew "bat"
 brew "fastfetch"
 
 cask "kitty"

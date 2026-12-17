@@ -23,15 +23,15 @@ The profile is detected automatically when `chezmoi init` generates its config
 | Profile | Detected when | Packages | Tools in `~/.local` |
 | --- | --- | --- | --- |
 | `mac` | macOS | Homebrew (`packages/Brewfile`) | none (all from Homebrew) |
-| `zorin` | Linux, user in group `sudo`, `admin` or `wheel` | apt (`packages/apt.txt`), asks for the sudo password | nvim, tree-sitter, starship, zoxide, eza, bat, fastfetch, kitty, JetBrainsMono Nerd Font |
-| `rootless` | Linux, no admin group | none | nvim, tree-sitter, starship, zoxide, eza, bat, fastfetch, fzf, fd, ripgrep, clangd |
+| `zorin` | Linux, user in group `sudo`, `admin` or `wheel` | apt (`packages/apt.txt`), asks for the sudo password | nvim, tree-sitter, starship, zoxide, eza, fastfetch, kitty, JetBrainsMono Nerd Font |
+| `rootless` | Linux, no admin group | none | nvim, tree-sitter, starship, zoxide, eza, fastfetch, fzf, fd, ripgrep, clangd |
 
 Force a profile with `CHEZMOI_PROFILE=rootless chezmoi init` (then `chezmoi apply`).
 
 Linux tools are pinned release binaries, verified by SHA256, unpacked into
 `~/.local/opt/<tool>` and symlinked into `~/.local/bin`. A tool is skipped when
 the pinned version is already on `PATH`. Pinned versions: Neovim 0.12.5,
-tree-sitter 0.27.0, starship 1.26.0, zoxide 0.11.0, eza 0.23.5, bat 0.27.0,
+tree-sitter 0.27.0, starship 1.26.0, zoxide 0.11.0, eza 0.23.5,
 fastfetch 2.72.0, kitty 0.51.1 (zorin; apt's build lacks `cursor_trail`), fzf 0.74.4, fd 10.5.0, ripgrep 15.2.0,
 clangd 22.1.6 (x86_64 only upstream), JetBrainsMono Nerd Font 3.5.1.
 After installing, `nvim --headless "+Lazy! restore" +qa` syncs plugins to
