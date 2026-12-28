@@ -67,3 +67,6 @@ vim.keymap.set("x", "<M-Down>", ":m '>+1<CR>gv", { silent = true })
 vim.keymap.set("x", "<M-Up>", ":m '<-2<CR>gv", { silent = true })
 vim.keymap.set("s", "<M-Down>", "<C-g>:m '>+1<CR>gv<C-g>", { silent = true })
 vim.keymap.set("s", "<M-Up>", "<C-g>:m '<-2<CR>gv<C-g>", { silent = true })
+
+-- Ctrl+A selects the whole file.
+vim.keymap.set({ "n", "x", "i" }, "<C-a>", "<Esc>ggVG")
